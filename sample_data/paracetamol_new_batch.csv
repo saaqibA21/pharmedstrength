@@ -1,0 +1,5 @@
+product_id,batch_id,storage_condition,time_point_month,assay,dissolution,hardness,friability,disintegration,tested_date,notes
+PCM-500,PCM-2601,30°C / 75% RH,0,99.9,94.9,6.3,0.26,5.2,2026-01-10,Initial release
+PCM-500,PCM-2601,30°C / 75% RH,3,99.4,93.8,6.5,0.29,5.6,2026-04-10,3m pull
+PCM-500,PCM-2601,30°C / 75% RH,6,98.9,92.6,6.6,0.33,6.0,2026-07-10,6m pull
+PCM-500,PCM-2601,30°C / 75% RH,12,97.9,90.4,6.9,0.38,6.7,2027-01-10,12m pull

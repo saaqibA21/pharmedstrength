@@ -1,0 +1,4 @@
+Europe PMC Terms and License Notice
+Date: 2026-12-21T22:45:45+05:30
+Source: https://europepmc.org/
+Note: Only open-access articles (OPEN_ACCESS:y) are retrieved via the literature-search-europepmc skill. Please review the terms at https://europepmc.org/ and verify the individual license of each retrieved paper for any reuse or redistribution restrictions.

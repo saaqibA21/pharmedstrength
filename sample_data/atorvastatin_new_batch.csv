@@ -1,0 +1,5 @@
+product_id,batch_id,storage_condition,time_point_month,assay,dissolution,hardness,friability,disintegration,tested_date,notes
+ATR-10,ATR-2601,30°C / 75% RH,0,99.7,92.8,5.4,0.28,4.3,2026-01-15,Initial release - improved desiccant HDPE
+ATR-10,ATR-2601,30°C / 75% RH,3,99.3,91.9,5.5,0.3,4.5,2026-04-15,3-month pull
+ATR-10,ATR-2601,30°C / 75% RH,6,98.8,90.9,5.6,0.33,4.8,2026-07-15,6-month pull
+ATR-10,ATR-2601,30°C / 75% RH,12,98.0,89.1,5.7,0.38,5.3,2027-01-15,12-month pull
