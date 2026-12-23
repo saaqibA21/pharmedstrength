@@ -56,6 +56,12 @@ st.set_page_config(
 init_db()
 with SessionLocal() as _db:
     seed_database(_db, force=False)
+    try:
+        from import_and_train_real_data import ensure_literature_data
+
+        ensure_literature_data(_db)
+    except Exception:
+        pass
 
 
 # ------------------------------------------------------------------
@@ -320,11 +326,17 @@ with st.sidebar:
 
     st.divider()
     with st.expander("Database Controls"):
-        st.caption("Reset to the default 3-product B.Pharm demo dataset.")
+        st.caption("Reset to the default 7-product dataset (3 demo + 4 real PMC studies).")
         if st.button("Reset Demo Dataset", type="secondary"):
             with SessionLocal() as db:
                 seed_database(db, force=True)
-            st.success("Demo dataset restored!")
+                try:
+                    from import_and_train_real_data import ensure_literature_data
+
+                    ensure_literature_data(db)
+                except Exception:
+                    pass
+            st.success("Default dataset restored!")
             st.rerun()
 
     st.caption(

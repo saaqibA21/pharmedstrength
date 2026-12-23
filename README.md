@@ -55,7 +55,20 @@ streamlit run app.py
 uvicorn backend.main:app --reload
 ```
 
-### 3. Try Sample Upload Files
+### 3. Free Online Hosting Options
+
+#### Option A: Streamlit Community Cloud (Full Python App — Recommended)
+1. Go to [https://share.streamlit.io/](https://share.streamlit.io/) and sign in with GitHub.
+2. Click **Create app** → choose repository **`saaqibA21/pharmedstrength`**, branch **`main`**, main file path **`app.py`**.
+3. Click **Deploy**. On first startup, the app automatically initializes SQLite, seeds the 3 demo products, and imports the 4 real open-access Europe PMC tablet stability datasets (`LIT-ASA-300`, `LIT-PCM-200`, `LIT-AMI`, `LIT-FEX`).
+
+#### Option B: GitHub Pages (Static Client-Side Edition in `docs/`)
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, select **Source: Deploy from a branch**, **Branch: `main`**, folder **`/docs`**, and click **Save**.
+3. Your static interactive edition (runs 100% in the browser with Plotly.js + `localStorage`) will be live at `https://saaqiba21.github.io/pharmedstrength/`.
+4. Whenever you update `stability.db`, run `python export_static_data.py` to refresh `docs/data.json`.
+
+### 4. Try Sample Upload Files
 Sample files are included in `sample_data/`:
 - `sample_data/paracetamol_new_batch.csv` — upload under `PCM-500`
 - `sample_data/metformin_new_batch.xlsx` — upload under `MET-500` (includes an intentional borderline/OOS row to demonstrate automatic validation)

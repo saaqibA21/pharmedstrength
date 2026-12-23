@@ -221,6 +221,75 @@ def build_literature_rows() -> tuple[list[dict], list[dict]]:
     return products, rows
 
 
+def ensure_literature_data(db) -> int:
+    """Idempotently load verified open-access PMC stability datasets if not present.
+
+    Safe to call on Streamlit Community Cloud startup when stability.db is fresh.
+    Returns the number of inserted rows.
+    """
+    products, rows = build_literature_rows()
+    for p in products:
+        if not db.get(Product, p["product_id"]):
+            db.add(
+                Product(
+                    product_id=p["product_id"],
+                    product_name=p["product_name"],
+                    strength=p["strength"],
+                    dosage_form=p["dosage_form"],
+                    packaging_type=p["packaging_type"],
+                    shelf_life_months=p["shelf_life_months"],
+                    long_term_condition=p["long_term_condition"],
+                    accelerated_condition=p["accelerated_condition"],
+                    description=p["description"],
+                )
+            )
+            db.flush()
+            for tname, lo, hi, unit in p["specs"]:
+                db.add(
+                    Specification(
+                        product_id=p["product_id"],
+                        test_name=tname,
+                        lower_limit=lo,
+                        upper_limit=hi,
+                        unit=unit,
+                    )
+                )
+    db.commit()
+
+    inserted = 0
+    for r in rows:
+        if not db.get(Batch, r["batch_id"]):
+            mfg = date(2024, 1, 1)
+            db.add(
+                Batch(
+                    batch_id=r["batch_id"],
+                    product_id=r["product_id"],
+                    manufacturing_date=mfg,
+                    expiry_date=_add_months(mfg, 24),
+                    batch_size="Published Study Batch",
+                    packaging_type=next(
+                        p["packaging_type"] for p in products if p["product_id"] == r["product_id"]
+                    ),
+                    notes=r["notes"].split(" (")[0],
+                )
+            )
+            db.flush()
+        existing_res = (
+            db.query(StabilityResult)
+            .filter_by(
+                batch_id=r["batch_id"],
+                storage_condition=r["storage_condition"],
+                time_point_month=r["time_point_month"],
+            )
+            .first()
+        )
+        if not existing_res:
+            db.add(StabilityResult(**{k: v for k, v in r.items() if k != "product_id"}))
+            inserted += 1
+    db.commit()
+    return inserted
+
+
 def main() -> None:
     init_db()
     products, rows = build_literature_rows()

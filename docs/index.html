@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaStability AI — Medicine Strength & Shelf-Life Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <h2 class="brand-title">PharmaStability AI</h2>
+        <p class="brand-sub">Tablet Stability Monitoring &amp; Shelf-Life Predictor (v1.0)</p>
+      </div>
+
+      <hr class="sidebar-divider" />
+
+      <div>
+        <span class="nav-label">Workspace</span>
+        <div class="nav-list" id="nav-list">
+          <button class="nav-btn" data-page="overview">Overview &amp; Alerts</button>
+          <button class="nav-btn" data-page="trends">Trend Charts &amp; Validation</button>
+          <button class="nav-btn active" data-page="predictor">AI Effectiveness Predictor</button>
+          <button class="nav-btn" data-page="upload">Upload Stability Data</button>
+          <button class="nav-btn" data-page="master">Product &amp; Batch Master</button>
+        </div>
+      </div>
+
+      <hr class="sidebar-divider" />
+
+      <div class="side-field">
+        <label for="product-select">Select Product</label>
+        <select id="product-select"></select>
+      </div>
+
+      <div class="side-field">
+        <label>Filter Batch(es)</label>
+        <div class="side-batch-list" id="batch-checkboxes"></div>
+      </div>
+
+      <div class="side-field">
+        <label for="condition-filter">Storage Condition Filter</label>
+        <select id="condition-filter"></select>
+      </div>
+
+      <hr class="sidebar-divider" />
+
+      <div class="side-field">
+        <label>Dataset Controls</label>
+        <button class="btn btn-sm btn-block" id="btn-reset-db">Reset Default Dataset</button>
+      </div>
+
+      <div class="side-note">
+        Scope: Solid oral Tablets (v1). Includes 3 ICH-style demo products and 4 real published open-access Europe PMC tablet stability datasets.
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero-banner">
+        <h1>PharmaStability AI — Medicine Strength &amp; Shelf-Life Predictor</h1>
+        <p>Product-specific specification validation | Out-of-Trend (OOT) early warnings | Per-product forecasting (6–12m to 24/30/36m) including Total Impurities &amp; root-cause guidance</p>
+      </header>
+
+      <div id="active-product-bar"></div>
+      <div id="page-content">
+        <div class="notice">Loading stability database...</div>
+      </div>
+
+      <footer class="page-footer">
+        <strong>PharmaStability AI (GitHub Pages Edition)</strong> — Runs 100% in your browser with client-side forecasting, product-specific validation, and localStorage persistence.
+        Educational B.Pharm project prototype — not a validated commercial GMP release system.
+        Full Python / Streamlit / FastAPI / SQLite source: <a href="https://github.com/saaqibA21/pharmedstrength" target="_blank" rel="noopener">github.com/saaqibA21/pharmedstrength</a>.
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
